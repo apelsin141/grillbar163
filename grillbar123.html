@@ -1,0 +1,1473 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grillbar123 — Шашлык, люля и шаурма на углях | Краснодар</title>
+    <meta name="description" content="Гриль-бар на ул. Героев-Разведчиков, 48, стр. 2 (Краснодар). Жарим мясо на берёзовых углях с 2017 года. Лаваш и соус в подарок к шашлыку, доставка от 700 ₽ бесплатно.">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Oswald (акцидентный) + Manrope (чистый текст) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Manrope', 'system-ui', 'sans-serif'],
+                        display: ['Oswald', 'sans-serif'],
+                    },
+                    colors: {
+                        soot: {
+                            950: '#0E0D0C',
+                            900: '#141312',
+                            850: '#1B1918',
+                            800: '#23201E',
+                            700: '#332F2C',
+                        },
+                        kraft: {
+                            50: '#FAF7F2',
+                            100: '#F4EFE6',
+                            200: '#E6DEC8',
+                            300: '#D1C4A8',
+                        },
+                        terracotta: {
+                            500: '#E05A34',
+                            600: '#D94E28',
+                            700: '#B83D1B',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        html {
+            scroll-behavior: smooth;
+            background-color: #141312;
+            color: #F4EFE6;
+        }
+
+        body {
+            background-color: #141312;
+            color: #F4EFE6;
+            overflow-x: hidden;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* Тонкая текстура печатного листа для крафтовых блоков */
+        .kraft-paper {
+            background-color: #F4EFE6;
+            color: #141312;
+            background-image: radial-gradient(rgba(20, 19, 18, 0.04) 1px, transparent 0);
+            background-size: 16px 16px;
+        }
+
+        /* Скроллбар */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #141312;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #332F2C;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #D94E28;
+        }
+
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* Переключение страниц */
+        .page-view {
+            display: none;
+            animation: pageAppear 0.25s ease-out forwards;
+        }
+        .page-view.active {
+            display: block;
+        }
+
+        @keyframes pageAppear {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Живой hover на фото карточек */
+        .menu-card img {
+            transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .menu-card:hover img {
+            transform: scale(1.04);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col pb-16 md:pb-0 selection:bg-terracotta-600 selection:text-white">
+
+    <!-- ВЕРХНЯЯ ИНФОРМАЦИОННАЯ СТРОКА -->
+    <div class="bg-soot-950 border-b border-soot-700/80 text-xs text-kraft-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-9 flex items-center justify-between">
+            <div class="flex items-center gap-4 truncate">
+                <span>Краснодар, ул. Героев-Разведчиков, 48, стр. 2</span>
+                <span class="hidden sm:inline text-soot-700">|</span>
+                <span class="hidden sm:inline">Вс–Чт 10:00–22:00, Пт–Сб 10:00–23:00</span>
+            </div>
+            <div class="flex items-center gap-4 shrink-0">
+                <a href="https://vk.com/grillbar123" target="_blank" rel="noopener" class="hover:text-white transition-colors underline decoration-soot-700 underline-offset-4">ВК: grillbar123</a>
+                <span class="text-kraft-100 font-semibold hidden md:inline">Бесплатная доставка от 700 ₽</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- ОСНОВНАЯ ШАПКА САЙТА -->
+    <header class="sticky top-0 z-40 bg-soot-900/95 backdrop-blur-sm border-b border-soot-700">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-4">
+            
+            <!-- Логотип-штамп -->
+            <a href="#home" onclick="switchPage('home'); return false;" class="flex items-center gap-3.5 group">
+                <div class="border-2 border-terracotta-600 bg-soot-950 px-2.5 py-1 flex flex-col items-center justify-center leading-none">
+                    <span class="font-display font-bold text-lg sm:text-xl tracking-wider text-kraft-100">GRILLBAR</span>
+                    <span class="font-display font-bold text-xs tracking-[0.28em] text-terracotta-500">123</span>
+                </div>
+                <div class="hidden sm:block">
+                    <div class="text-xs uppercase tracking-widest text-kraft-300 font-bold">Мангал &amp; Гриль</div>
+                    <div class="text-xs text-zinc-400">Восточно-Кругликовский</div>
+                </div>
+            </a>
+
+            <!-- Навигация по 3 страницам (Desktop) -->
+            <nav class="hidden md:flex items-center gap-1">
+                <button onclick="switchPage('home')" data-tab="home" class="tab-btn px-5 py-2.5 font-display uppercase tracking-wider text-sm font-semibold border border-terracotta-600 bg-terracotta-600 text-white transition-colors">
+                    Главная
+                </button>
+                <button onclick="switchPage('menu')" data-tab="menu" class="tab-btn px-5 py-2.5 font-display uppercase tracking-wider text-sm font-semibold border border-transparent text-kraft-200 hover:border-soot-700 hover:text-white transition-colors">
+                    Меню
+                </button>
+                <button onclick="switchPage('delivery')" data-tab="delivery" class="tab-btn px-5 py-2.5 font-display uppercase tracking-wider text-sm font-semibold border border-transparent text-kraft-200 hover:border-soot-700 hover:text-white transition-colors">
+                    Доставка и контакты
+                </button>
+            </nav>
+
+            <!-- Телефон + Корзина -->
+            <div class="flex items-center gap-3 sm:gap-5">
+                <a href="tel:+79002522022" class="hidden lg:block text-right group">
+                    <div class="font-display text-lg font-bold tracking-wide text-kraft-100 group-hover:text-terracotta-500 transition-colors">
+                        +7 (900) 252-20-22
+                    </div>
+                    <div class="text-[11px] text-zinc-400">Приём заказов по телефону и в мессенджерах</div>
+                </a>
+
+                <button onclick="openCart(true)" class="relative flex items-center gap-3 bg-kraft-100 hover:bg-white text-soot-900 font-bold px-4 py-2.5 rounded-sm border border-kraft-300 transition-colors active:translate-y-px">
+                    <svg class="w-4 h-4 text-terracotta-600" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/>
+                    </svg>
+                    <span class="font-display uppercase tracking-wider text-sm">Заказ</span>
+                    <span class="text-soot-700">|</span>
+                    <span id="top-cart-sum" class="text-sm font-extrabold">0 ₽</span>
+                    <span id="top-cart-count" class="hidden -top-2 -right-2 absolute bg-terracotta-600 text-white text-[11px] font-bold w-5 h-5 rounded-sm flex items-center justify-center">
+                        0
+                    </span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ОСНОВНОЕ СОДЕРЖИМОЕ -->
+    <main class="flex-grow">
+
+        <!-- ========================================================= -->
+        <!-- СТРАНИЦА 1: ГЛАВНАЯ (#home)                              -->
+        <!-- ========================================================= -->
+        <section id="view-home" class="page-view active">
+            
+            <!-- ПЕРВЫЙ ЭКРАН: ЧЕСТНЫЙ ФОТО-БЛОК + ОФФЕР -->
+            <div class="border-b border-soot-700">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-14">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
+                        
+                        <!-- Текстовая колонка -->
+                        <div class="lg:col-span-6 flex flex-col justify-between space-y-6">
+                            <div class="space-y-4">
+                                <div class="inline-block border border-terracotta-600/70 bg-terracotta-600/10 px-3 py-1 text-xs font-bold uppercase tracking-widest text-terracotta-500">
+                                    Жарим на берёзовых углях с 2017 года
+                                </div>
+
+                                <h1 class="font-display font-bold text-4xl sm:text-5xl lg:text-6xl uppercase leading-[1.03] tracking-tight text-kraft-100">
+                                    Шашлык, люля и шаурма <span class="text-terracotta-500">с живого мангала</span>
+                                </h1>
+
+                                <p class="text-base sm:text-lg text-zinc-300 leading-relaxed max-w-xl">
+                                    Без заготовок и разогрева в микроволновке: закладываем свежее мясо на угли сразу после звонка или заявки. К каждой порции шашлыка бесплатно кладем тёплый армянский лаваш, маринованный лук и соус на выбор.
+                                </p>
+                            </div>
+
+                            <!-- Факты в 2 колонки (крафтовые плашки) -->
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-2">
+                                <div class="border border-soot-700 bg-soot-850 p-4">
+                                    <div class="font-display uppercase text-sm tracking-wider text-terracotta-500 font-bold">Бесплатная доставка</div>
+                                    <div class="text-sm text-kraft-100 font-semibold mt-1">От 700 ₽ по району и городу</div>
+                                    <div class="text-xs text-zinc-400 mt-0.5">Упаковываем в фольгу и термобоксы</div>
+                                </div>
+                                <div class="border border-soot-700 bg-soot-850 p-4">
+                                    <div class="font-display uppercase text-sm tracking-wider text-terracotta-500 font-bold">Лаваш и соус — 0 ₽</div>
+                                    <div class="text-sm text-kraft-100 font-semibold mt-1">В комплекте к каждому шашлыку</div>
+                                    <div class="text-xs text-zinc-400 mt-0.5">Чесночный, томатный или сырный</div>
+                                </div>
+                            </div>
+
+                            <!-- Кнопки -->
+                            <div class="flex flex-col sm:flex-row gap-3 pt-1">
+                                <button onclick="switchPage('menu')" class="px-7 py-4 bg-terracotta-600 hover:bg-terracotta-500 text-white font-display uppercase tracking-wider text-base font-bold rounded-sm transition-colors text-center">
+                                    Открыть меню и цены
+                                </button>
+                                <a href="tel:+79002522022" class="px-6 py-4 border border-soot-700 hover:border-kraft-200 bg-soot-850 text-kraft-100 font-display uppercase tracking-wider text-base font-semibold rounded-sm transition-colors text-center">
+                                    Позвонить: +7 (900) 252-20-22
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- Фото-колонка с живым кадром мангала -->
+                        <div class="lg:col-span-6">
+                            <div class="relative h-full min-h-[300px] sm:min-h-[420px] border border-soot-700 bg-soot-850 overflow-hidden group">
+                                <img 
+                                    src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=1100&q=80" 
+                                    alt="Сочный шашлык на углях в Grillbar123 Краснодар"
+                                    onerror="handleImgError(this, 'Шашлык на берёзовых углях', 'Grillbar123 • Краснодар')"
+                                    class="w-full h-full object-cover object-center group-hover:scale-[1.02] transition-transform duration-700"
+                                >
+                                <!-- Нижняя подпись на фото как в печатном журнале -->
+                                <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-soot-950 via-soot-950/85 to-transparent p-5 sm:p-6 flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+                                    <div>
+                                        <span class="text-[11px] uppercase tracking-widest text-terracotta-500 font-bold">Выбор постоянных гостей</span>
+                                        <div class="font-display text-xl sm:text-2xl font-bold text-white uppercase">Свиная шея на мангале — 550 ₽</div>
+                                    </div>
+                                    <button onclick="addItem('neck')" class="shrink-0 px-4 py-2.5 bg-kraft-100 hover:bg-white text-soot-900 font-display uppercase tracking-wider text-xs font-bold rounded-sm transition-colors">
+                                        + Добавить в заказ
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+            <!-- БЛОК 2: ХИТЫ ПРОДАЖ (ПЕЧАТНАЯ СЕТКА С ФОТО) -->
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-soot-700 pb-5 mb-8">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-widest text-terracotta-500">То, за чем возвращаются</span>
+                        <h2 class="font-display text-3xl sm:text-4xl font-bold uppercase text-kraft-100 mt-1">Хиты мангала и кухни</h2>
+                    </div>
+                    <button onclick="switchPage('menu')" class="font-display uppercase tracking-wider text-sm font-bold text-kraft-200 hover:text-terracotta-500 transition-colors self-start sm:self-auto">
+                        Смотреть все 22 позиции →
+                    </button>
+                </div>
+
+                <div id="home-hits-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                    <!-- Рендерится через JS -->
+                </div>
+            </div>
+
+            <!-- БЛОК 3: КРАФТОВАЯ ВСТАВКА О ЗАВЕДЕНИИ И ФОТОГАЛЕРЕЯ -->
+            <div class="kraft-paper border-y border-kraft-300 py-12 sm:py-16">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                        
+                        <div class="lg:col-span-5 space-y-4">
+                            <div class="inline-block border border-soot-900 px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-widest text-soot-900">
+                                ул. Героев-Разведчиков, 48, стр. 2
+                            </div>
+                            <h2 class="font-display text-3xl sm:text-4xl font-bold uppercase text-soot-900 leading-tight">
+                                Своя мангальная рядом с парком Галицкого
+                            </h2>
+                            <p class="text-sm sm:text-base text-soot-800 leading-relaxed">
+                                Мы работаем в Восточно-Кругликовском микрорайоне и знаем наших гостей в лицо. Мясо маринуем сами каждое утро — без уксуса и усилителей вкуса, только лук, специи и соль.
+                            </p>
+                            <ul class="space-y-2 text-sm font-semibold text-soot-900 pt-1">
+                                <li class="flex items-center gap-2.5">
+                                    <span class="w-1.5 h-1.5 bg-terracotta-600 inline-block"></span>
+                                    <span>Шаурму крутим с мясом прямо с шампура, а не с вертикального вертела</span>
+                                </li>
+                                <li class="flex items-center gap-2.5">
+                                    <span class="w-1.5 h-1.5 bg-terracotta-600 inline-block"></span>
+                                    <span>Можно забрать горячим с собой или заказать доставку домой</span>
+                                </li>
+                                <li class="flex items-center gap-2.5">
+                                    <span class="w-1.5 h-1.5 bg-terracotta-600 inline-block"></span>
+                                    <span>Готовим большие сеты на компанию к выходным и праздникам</span>
+                                </li>
+                            </ul>
+                            <div class="pt-2">
+                                <button onclick="switchPage('delivery')" class="px-6 py-3 bg-soot-900 hover:bg-soot-800 text-kraft-100 font-display uppercase tracking-wider text-sm font-bold rounded-sm transition-colors">
+                                    Адрес, схема проезда и график
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- 3 живых фото кухни / блюд -->
+                        <div class="lg:col-span-7 grid grid-cols-2 sm:grid-cols-3 gap-3.5">
+                            <div class="border border-soot-900/20 bg-soot-900 overflow-hidden h-52 sm:h-64">
+                                <img 
+                                    src="https://images.unsplash.com/photo-1529193591184-b1d58069ecdd?auto=format&fit=crop&w=600&q=80" 
+                                    alt="Свиные рёбрышки и стейки на гриле"
+                                    onerror="handleImgError(this, 'Рёбрышки на мангале', '300 г • 490 ₽')"
+                                    class="w-full h-full object-cover"
+                                >
+                            </div>
+                            <div class="border border-soot-900/20 bg-soot-900 overflow-hidden h-52 sm:h-64">
+                                <img 
+                                    src="https://images.unsplash.com/photo-1626700051175-6818013e1d4f?auto=format&fit=crop&w=600&q=80" 
+                                    alt="Фирменная шаурма на углях в лаваше"
+                                    onerror="handleImgError(this, 'Шаурма на углях', '380 г • 260 ₽')"
+                                    class="w-full h-full object-cover"
+                                >
+                            </div>
+                            <div class="col-span-2 sm:col-span-1 border border-soot-900/20 bg-soot-900 overflow-hidden h-48 sm:h-64">
+                                <img 
+                                    src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=600&q=80" 
+                                    alt="Мясное ассорти на гриле"
+                                    onerror="handleImgError(this, 'Мясной сет с мангала', 'На компанию')"
+                                    class="w-full h-full object-cover"
+                                >
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+            <!-- БЛОК 4: ОТЗЫВЫ ГОСТЕЙ С ЯНДЕКС КАРТ И 2ГИС -->
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-soot-700 pb-5 mb-8">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-widest text-terracotta-500">Реальные оценки</span>
+                        <h2 class="font-display text-3xl sm:text-4xl font-bold uppercase text-kraft-100 mt-1">Отзывы с Яндекс Карт и 2ГИС</h2>
+                    </div>
+                    <div class="border border-soot-700 bg-soot-850 px-4 py-2 text-xs font-semibold text-kraft-200 self-start sm:self-auto">
+                        Средняя оценка: <strong class="text-terracotta-500">4.9 из 5</strong> по отзывам жителей района
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                    <article class="border border-soot-700 bg-soot-850 p-6 flex flex-col justify-between">
+                        <p class="text-sm text-zinc-300 leading-relaxed">
+                            «Берём здесь свиную шею и люля из говядины уже не первый год. Мясо всегда сочное, с нормальным запахом берёзовых углей, жира в меру. Очень выручает, что лаваш и чесночный соус сразу идут в подарок.»
+                        </p>
+                        <div class="pt-5 mt-5 border-t border-soot-700 flex items-center justify-between text-xs">
+                            <div>
+                                <div class="font-bold text-kraft-100">Алексей К.</div>
+                                <div class="text-zinc-400">Яндекс Карты</div>
+                            </div>
+                            <span class="font-display font-bold text-terracotta-500 tracking-wider">5.0 / 5</span>
+                        </div>
+                    </article>
+
+                    <article class="border border-soot-700 bg-soot-850 p-6 flex flex-col justify-between">
+                        <p class="text-sm text-zinc-300 leading-relaxed">
+                            «Лучшая шаурма на углях на Героев-Разведчиков! Мясо срезают прямо с шампура, овощи хрустят, соус не течёт. Заказывали доставку на 900 рублей — привезли за 35 минут горячей и бесплатно.»
+                        </p>
+                        <div class="pt-5 mt-5 border-t border-soot-700 flex items-center justify-between text-xs">
+                            <div>
+                                <div class="font-bold text-kraft-100">Марина В.</div>
+                                <div class="text-zinc-400">2ГИС • ЖК Панорама</div>
+                            </div>
+                            <span class="font-display font-bold text-terracotta-500 tracking-wider">5.0 / 5</span>
+                        </div>
+                    </article>
+
+                    <article class="border border-soot-700 bg-soot-850 p-6 flex flex-col justify-between">
+                        <p class="text-sm text-zinc-300 leading-relaxed">
+                            «Хорошие свиные рёбрышки и картошка с салом на шампуре. Никакого пафоса, зато порции честные и готовится всё при тебе. Удобно заехать после работы и забрать пакет с собой.»
+                        </p>
+                        <div class="pt-5 mt-5 border-t border-soot-700 flex items-center justify-between text-xs">
+                            <div>
+                                <div class="font-bold text-kraft-100">Дмитрий С.</div>
+                                <div class="text-zinc-400">Яндекс Карты</div>
+                            </div>
+                            <span class="font-display font-bold text-terracotta-500 tracking-wider">5.0 / 5</span>
+                        </div>
+                    </article>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- СТРАНИЦА 2: МЕНЮ (#menu)                                  -->
+        <!-- ========================================================= -->
+        <section id="view-menu" class="page-view">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+                
+                <!-- Заголовок и поиск -->
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-soot-700 pb-6 mb-6">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-widest text-terracotta-500">Актуальный прайс-лист</span>
+                        <h1 class="font-display text-3xl sm:text-5xl font-bold uppercase text-kraft-100 mt-1">Меню Grillbar123</h1>
+                        <p class="text-sm text-zinc-400 mt-1">К каждой порции шашлыка бесплатно добавляем лаваш, маринованный лук и соус</p>
+                    </div>
+
+                    <!-- Поиск -->
+                    <div class="relative w-full md:w-80">
+                        <input 
+                            type="text" 
+                            id="search-input"
+                            oninput="onSearchInput()"
+                            placeholder="Поиск: шея, люля, шаурма, пицца..."
+                            class="w-full bg-soot-850 border border-soot-700 focus:border-terracotta-600 rounded-sm pl-10 pr-4 py-3 text-sm text-kraft-100 placeholder-zinc-500 outline-none transition-colors"
+                        >
+                        <svg class="w-4 h-4 text-zinc-400 absolute left-3.5 top-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                        </svg>
+                    </div>
+                </div>
+
+                <!-- Вкладки категорий -->
+                <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-3 mb-7" id="category-bar">
+                    <button onclick="selectCategory('all')" data-cat="all" class="cat-tab shrink-0 px-4 py-2.5 font-display uppercase tracking-wider text-xs sm:text-sm font-bold border border-terracotta-600 bg-terracotta-600 text-white rounded-sm transition-colors">
+                        Всё меню (22)
+                    </button>
+                    <button onclick="selectCategory('mangal')" data-cat="mangal" class="cat-tab shrink-0 px-4 py-2.5 font-display uppercase tracking-wider text-xs sm:text-sm font-bold border border-soot-700 bg-soot-850 text-kraft-200 hover:border-kraft-300 rounded-sm transition-colors">
+                        Мангал и шашлык
+                    </button>
+                    <button onclick="selectCategory('shawarma')" data-cat="shawarma" class="cat-tab shrink-0 px-4 py-2.5 font-display uppercase tracking-wider text-xs sm:text-sm font-bold border border-soot-700 bg-soot-850 text-kraft-200 hover:border-kraft-300 rounded-sm transition-colors">
+                        Шаурма на углях
+                    </button>
+                    <button onclick="selectCategory('fish_veg')" data-cat="fish_veg" class="cat-tab shrink-0 px-4 py-2.5 font-display uppercase tracking-wider text-xs sm:text-sm font-bold border border-soot-700 bg-soot-850 text-kraft-200 hover:border-kraft-300 rounded-sm transition-colors">
+                        Рыба и овощи гриль
+                    </button>
+                    <button onclick="selectCategory('pizza')" data-cat="pizza" class="cat-tab shrink-0 px-4 py-2.5 font-display uppercase tracking-wider text-xs sm:text-sm font-bold border border-soot-700 bg-soot-850 text-kraft-200 hover:border-kraft-300 rounded-sm transition-colors">
+                        Пицца
+                    </button>
+                    <button onclick="selectCategory('sauces_desserts')" data-cat="sauces_desserts" class="cat-tab shrink-0 px-4 py-2.5 font-display uppercase tracking-wider text-xs sm:text-sm font-bold border border-soot-700 bg-soot-850 text-kraft-200 hover:border-kraft-300 rounded-sm transition-colors">
+                        Соусы и десерты
+                    </button>
+                </div>
+
+                <!-- Сетка карточек -->
+                <div id="menu-cards-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+                    <!-- Заполняется JS -->
+                </div>
+
+                <!-- Пустой результат -->
+                <div id="menu-no-results" class="hidden border border-soot-700 bg-soot-850 p-12 text-center">
+                    <div class="font-display text-xl uppercase font-bold text-kraft-100">По вашему запросу ничего не найдено</div>
+                    <p class="text-sm text-zinc-400 mt-1">Попробуйте другое слово или вернитесь ко всему списку блюд</p>
+                    <button onclick="resetFilters()" class="mt-4 px-5 py-2.5 bg-terracotta-600 text-white font-display uppercase tracking-wider text-xs font-bold rounded-sm">
+                        Сбросить фильтры
+                    </button>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- СТРАНИЦА 3: ДОСТАВКА И КОНТАКТЫ (#delivery)               -->
+        <!-- ========================================================= -->
+        <section id="view-delivery" class="page-view">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-10">
+                
+                <div class="border-b border-soot-700 pb-6">
+                    <span class="text-xs font-bold uppercase tracking-widest text-terracotta-500">Как получить заказ</span>
+                    <h1 class="font-display text-3xl sm:text-5xl font-bold uppercase text-kraft-100 mt-1">Доставка и контакты</h1>
+                </div>
+
+                <!-- 3 карточки условий -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                    <div class="border border-soot-700 bg-soot-850 p-6">
+                        <div class="text-xs font-bold uppercase tracking-widest text-terracotta-500 mb-2">Условие 01</div>
+                        <h3 class="font-display text-xl font-bold uppercase text-kraft-100">Бесплатная доставка от 700 ₽</h3>
+                        <p class="text-sm text-zinc-300 mt-2.5 leading-relaxed">
+                            При заказе от 700 ₽ привезём горячий шашлык бесплатно по Восточно-Кругликовскому микрорайону (ЖК Панорама, ЖК Губернский) и по Краснодару. При заказе до 700 ₽ стоимость доставки — 150 ₽.
+                        </p>
+                    </div>
+
+                    <div class="border border-soot-700 bg-soot-850 p-6">
+                        <div class="text-xs font-bold uppercase tracking-widest text-terracotta-500 mb-2">Условие 02</div>
+                        <h3 class="font-display text-xl font-bold uppercase text-kraft-100">Самовывоз без минимума</h3>
+                        <p class="text-sm text-zinc-300 mt-2.5 leading-relaxed">
+                            Можно заказать даже одну шаурму или порцию крылышек и забрать самостоятельно без ожидания по адресу ул. Героев-Разведчиков, 48, стр. 2. Среднее время готовности — 20–30 минут.
+                        </p>
+                    </div>
+
+                    <div class="border border-soot-700 bg-soot-850 p-6">
+                        <div class="text-xs font-bold uppercase tracking-widest text-terracotta-500 mb-2">Условие 03</div>
+                        <h3 class="font-display text-xl font-bold uppercase text-kraft-100">Подарок к каждому шашлыку</h3>
+                        <p class="text-sm text-zinc-300 mt-2.5 leading-relaxed">
+                            К любой позиции шашлыка мы бесплатно кладём свежий тонкий лаваш, маринованный лук с зеленью и соус на выбор: белый чесночный, фирменный томатный или сырный.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Контакты + Схема проезда -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                    
+                    <!-- Левая карточка (крафтовая бумага) -->
+                    <div class="lg:col-span-5 kraft-paper border border-kraft-300 p-6 sm:p-8 flex flex-col justify-between space-y-6">
+                        <div class="space-y-5">
+                            <h2 class="font-display text-2xl font-bold uppercase text-soot-900 border-b border-soot-900/20 pb-3">
+                                Контакты Grillbar123
+                            </h2>
+
+                            <div>
+                                <div class="text-[11px] font-bold uppercase tracking-widest text-soot-700">Адрес мангал-бара</div>
+                                <div class="text-base font-extrabold text-soot-900 mt-1">г. Краснодар, ул. Героев-Разведчиков, 48, стр. 2</div>
+                                <div class="text-xs text-soot-700 mt-0.5">Восточно-Кругликовский м-н, рядом с парком «Краснодар»</div>
+                            </div>
+
+                            <div>
+                                <div class="text-[11px] font-bold uppercase tracking-widest text-soot-700">Часы работы</div>
+                                <div class="text-sm text-soot-900 mt-1 space-y-1 font-semibold">
+                                    <div class="flex justify-between max-w-xs">
+                                        <span>Воскресенье – Четверг:</span>
+                                        <span class="font-extrabold">10:00 – 22:00</span>
+                                    </div>
+                                    <div class="flex justify-between max-w-xs">
+                                        <span>Пятница – Суббота:</span>
+                                        <span class="font-extrabold text-terracotta-700">10:00 – 23:00</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div>
+                                <div class="text-[11px] font-bold uppercase tracking-widest text-soot-700">Телефон для заказа</div>
+                                <a href="tel:+79002522022" class="inline-block font-display text-3xl font-bold text-soot-900 hover:text-terracotta-600 transition-colors mt-1">
+                                    +7 (900) 252-20-22
+                                </a>
+                            </div>
+                        </div>
+
+                        <div class="space-y-2.5 pt-2">
+                            <a href="https://wa.me/79002522022?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D1%81%D0%B4%D0%B5%D0%BB%D0%B0%D1%82%D1%8C%20%D0%B7%D0%B0%D0%BA%D0%B0%D0%B7%20%D0%B2%20Grillbar123" target="_blank" rel="noopener" class="w-full py-3.5 px-4 bg-soot-900 hover:bg-soot-800 text-kraft-100 font-display uppercase tracking-wider text-sm font-bold rounded-sm flex items-center justify-center transition-colors">
+                                Написать в WhatsApp
+                            </a>
+                            <div class="grid grid-cols-2 gap-2.5">
+                                <a href="https://t.me/+79002522022" target="_blank" rel="noopener" class="py-3 px-4 border border-soot-900 text-soot-900 hover:bg-soot-900 hover:text-white font-display uppercase tracking-wider text-xs font-bold rounded-sm flex items-center justify-center transition-colors">
+                                    Telegram
+                                </a>
+                                <a href="https://vk.com/grillbar123" target="_blank" rel="noopener" class="py-3 px-4 border border-soot-900 text-soot-900 hover:bg-soot-900 hover:text-white font-display uppercase tracking-wider text-xs font-bold rounded-sm flex items-center justify-center transition-colors">
+                                    Группа ВКонтакте
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Правая колонка: Схема проезда + Форма предзаказа -->
+                    <div class="lg:col-span-7 space-y-6">
+                        
+                        <!-- Стилизованная схема квартала и ориентиров -->
+                        <div class="relative border border-soot-700 bg-soot-850 p-6 h-72 flex flex-col justify-between overflow-hidden">
+                            <svg class="absolute inset-0 w-full h-full opacity-25 pointer-events-none" viewBox="0 0 800 320" preserveAspectRatio="none">
+                                <!-- Квартальная сетка улиц Восточно-Кругликовского -->
+                                <line x1="0" y1="90" x2="800" y2="90" stroke="#71717A" stroke-width="6"/>
+                                <line x1="0" y1="225" x2="800" y2="225" stroke="#D94E28" stroke-width="8"/>
+                                <line x1="210" y1="0" x2="210" y2="320" stroke="#71717A" stroke-width="6"/>
+                                <line x1="590" y1="0" x2="590" y2="320" stroke="#71717A" stroke-width="5"/>
+                                <text x="25" y="212" fill="#F4EFE6" font-size="13" font-family="sans-serif" font-weight="bold">ул. Героев-Разведчиков</text>
+                                <text x="225" y="35" fill="#A1A1AA" font-size="12" font-family="sans-serif">ул. Восточно-Кругликовская</text>
+                                <text x="605" y="140" fill="#A1A1AA" font-size="12" font-family="sans-serif">Парк Краснодар →</text>
+                            </svg>
+
+                            <div class="relative z-10 flex items-center justify-between">
+                                <span class="bg-soot-950 border border-soot-700 px-3 py-1 text-xs font-semibold text-kraft-200">
+                                    Ориентир: ЖК Панорама / Парк Галицкого (5 мин)
+                                </span>
+                            </div>
+
+                            <div class="relative z-10 my-auto mx-auto">
+                                <div class="bg-soot-950 border-2 border-terracotta-600 px-5 py-3 shadow-xl">
+                                    <div class="font-display uppercase tracking-wider text-base font-bold text-white">GRILLBAR123</div>
+                                    <div class="text-xs text-kraft-300">ул. Героев-Разведчиков, 48, стр. 2</div>
+                                </div>
+                            </div>
+
+                            <div class="relative z-10 flex justify-end">
+                                <a href="https://yandex.ru/maps/?text=Краснодар,+улица+Героев-Разведчиков,+48с2" target="_blank" rel="noopener" class="px-4 py-2.5 bg-kraft-100 hover:bg-white text-soot-900 font-display uppercase tracking-wider text-xs font-bold rounded-sm transition-colors">
+                                    Открыть в Яндекс Картах ↗
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- Форма предзаказа на компанию -->
+                        <form onsubmit="submitBanquetForm(event)" class="border border-soot-700 bg-soot-850 p-6 sm:p-8 space-y-4">
+                            <div>
+                                <h3 class="font-display text-xl font-bold uppercase text-kraft-100">Предзаказ на компанию или к празднику</h3>
+                                <p class="text-xs text-zinc-400 mt-1">Укажите дату и количество гостей — подскажем, сколько килограммов мяса лучше взять, и подготовим всё точно ко времени</p>
+                            </div>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                                <input type="text" id="banquet-name" required placeholder="Ваше имя" class="w-full bg-soot-900 border border-soot-700 focus:border-terracotta-600 rounded-sm px-4 py-3 text-sm text-kraft-100 placeholder-zinc-500 outline-none">
+                                <input type="tel" id="banquet-phone" required placeholder="+7 (___) ___-__-__" class="w-full bg-soot-900 border border-soot-700 focus:border-terracotta-600 rounded-sm px-4 py-3 text-sm text-kraft-100 placeholder-zinc-500 outline-none">
+                            </div>
+                            <textarea id="banquet-note" rows="2" placeholder="Например: 6 человек, суббота к 19:00, хотим свиную шею, люля и овощи гриль" class="w-full bg-soot-900 border border-soot-700 focus:border-terracotta-600 rounded-sm px-4 py-3 text-sm text-kraft-100 placeholder-zinc-500 outline-none"></textarea>
+                            <button type="submit" class="px-6 py-3 bg-terracotta-600 hover:bg-terracotta-500 text-white font-display uppercase tracking-wider text-sm font-bold rounded-sm transition-colors">
+                                Отправить запрос в WhatsApp
+                            </button>
+                        </form>
+
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ПОДВАЛ -->
+    <footer class="bg-soot-950 border-t border-soot-700 py-8 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-400">
+            <div>
+                <span class="font-display font-bold text-sm uppercase tracking-wider text-kraft-100">GRILLBAR123</span>
+                <span class="ml-2">г. Краснодар, ул. Героев-Разведчиков, 48, стр. 2</span>
+            </div>
+            <div class="flex items-center gap-5">
+                <button onclick="switchPage('home')" class="hover:text-white transition-colors">Главная</button>
+                <button onclick="switchPage('menu')" class="hover:text-white transition-colors">Меню</button>
+                <button onclick="switchPage('delivery')" class="hover:text-white transition-colors">Доставка и контакты</button>
+                <a href="tel:+79002522022" class="text-kraft-100 font-bold hover:text-terracotta-500">+7 (900) 252-20-22</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- НИЖНЯЯ НАВИГАЦИЯ ДЛЯ ТЕЛЕФОНОВ -->
+    <nav class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-soot-950 border-t border-soot-700 grid grid-cols-4 h-16">
+        <button onclick="switchPage('home')" data-tab="home" class="tab-btn-mobile flex flex-col items-center justify-center text-terracotta-500 border-r border-soot-800">
+            <span class="font-display uppercase text-xs font-bold tracking-wider">Главная</span>
+        </button>
+        <button onclick="switchPage('menu')" data-tab="menu" class="tab-btn-mobile flex flex-col items-center justify-center text-kraft-200 border-r border-soot-800">
+            <span class="font-display uppercase text-xs font-bold tracking-wider">Меню</span>
+        </button>
+        <button onclick="switchPage('delivery')" data-tab="delivery" class="tab-btn-mobile flex flex-col items-center justify-center text-kraft-200 border-r border-soot-800">
+            <span class="font-display uppercase text-xs font-bold tracking-wider">Контакты</span>
+        </button>
+        <button onclick="openCart(true)" class="relative flex flex-col items-center justify-center bg-terracotta-600 text-white">
+            <span class="font-display uppercase text-xs font-bold tracking-wider">Заказ</span>
+            <span id="mob-cart-sum" class="text-[10px] font-semibold">0 ₽</span>
+        </button>
+    </nav>
+
+    <!-- ========================================================= -->
+    <!-- ВЫДВИЖНАЯ КОРЗИНА ЗАКАЗА СПРАВА                           -->
+    <!-- ========================================================= -->
+    <div id="drawer-overlay" class="fixed inset-0 z-50 hidden">
+        <div onclick="openCart(false)" class="absolute inset-0 bg-black/80"></div>
+        
+        <aside class="absolute right-0 top-0 bottom-0 w-full max-w-md bg-soot-900 border-l border-soot-700 flex flex-col">
+            
+            <!-- Шапка корзины -->
+            <div class="px-5 py-4 border-b border-soot-700 flex items-center justify-between bg-soot-950">
+                <div>
+                    <h2 class="font-display text-xl font-bold uppercase tracking-wider text-kraft-100">Ваш заказ</h2>
+                    <div class="text-xs text-zinc-400">Grillbar123 • +7 (900) 252-20-22</div>
+                </div>
+                <button onclick="openCart(false)" class="w-9 h-9 border border-soot-700 hover:border-kraft-200 text-kraft-100 flex items-center justify-center text-sm font-bold">
+                    ✕
+                </button>
+            </div>
+
+            <!-- Прогресс до бесплатной доставки 700 ₽ -->
+            <div class="px-5 py-3 bg-soot-850 border-b border-soot-700">
+                <div class="flex items-center justify-between text-xs mb-1.5">
+                    <span id="free-ship-label" class="text-kraft-200 font-semibold">До бесплатной доставки: 700 ₽</span>
+                    <span class="text-zinc-400">от 700 ₽</span>
+                </div>
+                <div class="w-full h-1.5 bg-soot-950 overflow-hidden">
+                    <div id="free-ship-bar" class="h-full bg-terracotta-600 transition-all duration-300" style="width: 0%"></div>
+                </div>
+            </div>
+
+            <!-- Тело корзины -->
+            <div class="flex-grow overflow-y-auto p-5 space-y-5">
+                <div id="cart-list" class="space-y-3">
+                    <!-- Позиции заказа -->
+                </div>
+
+                <!-- Настройки заказа -->
+                <div id="cart-form-fields" class="hidden space-y-4 pt-4 border-t border-soot-700">
+                    
+                    <!-- Подарок к шашлыку -->
+                    <div class="kraft-paper border border-kraft-300 p-3.5 space-y-2">
+                        <div class="flex items-center justify-between">
+                            <span class="font-display uppercase text-xs font-bold tracking-wider text-soot-900">Подарок к заказу (0 ₽)</span>
+                            <span class="text-[11px] font-bold text-terracotta-700">Лаваш + соус</span>
+                        </div>
+                        <div class="grid grid-cols-3 gap-1.5">
+                            <button type="button" onclick="chooseSauce('Чесночный')" data-sauce="Чесночный" class="sauce-choice py-2 px-2 text-xs font-bold bg-soot-900 text-kraft-100 rounded-sm">
+                                Чесночный
+                            </button>
+                            <button type="button" onclick="chooseSauce('Томатный')" data-sauce="Томатный" class="sauce-choice py-2 px-2 text-xs font-bold border border-soot-900/30 text-soot-900 rounded-sm">
+                                Томатный
+                            </button>
+                            <button type="button" onclick="chooseSauce('Сырный')" data-sauce="Сырный" class="sauce-choice py-2 px-2 text-xs font-bold border border-soot-900/30 text-soot-900 rounded-sm">
+                                Сырный
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Способ получения -->
+                    <div class="space-y-2">
+                        <label class="text-xs font-bold uppercase tracking-wider text-zinc-400 block">Способ получения</label>
+                        <div class="grid grid-cols-2 gap-2">
+                            <button type="button" onclick="chooseDeliveryType('delivery')" id="opt-delivery" class="py-2.5 px-3 font-display uppercase tracking-wider text-xs font-bold bg-terracotta-600 text-white rounded-sm">
+                                Доставка курьером
+                            </button>
+                            <button type="button" onclick="chooseDeliveryType('pickup')" id="opt-pickup" class="py-2.5 px-3 font-display uppercase tracking-wider text-xs font-bold bg-soot-850 border border-soot-700 text-kraft-200 rounded-sm">
+                                Самовывоз (стр. 2)
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Поля адреса и телефона -->
+                    <div class="space-y-2.5">
+                        <input type="tel" id="cust-phone" placeholder="Ваш телефон: +7 (___) ___-__-__" class="w-full bg-soot-850 border border-soot-700 focus:border-terracotta-600 rounded-sm px-3.5 py-2.5 text-sm text-kraft-100 placeholder-zinc-500 outline-none">
+                        
+                        <div id="box-address">
+                            <input type="text" id="cust-address" placeholder="Адрес доставки: улица, дом, подъезд, кв." class="w-full bg-soot-850 border border-soot-700 focus:border-terracotta-600 rounded-sm px-3.5 py-2.5 text-sm text-kraft-100 placeholder-zinc-500 outline-none">
+                        </div>
+                        <div id="box-pickup" class="hidden text-xs text-kraft-200 bg-soot-850 p-3 border border-soot-700">
+                            Адрес самовывоза: <strong>ул. Героев-Разведчиков, 48, стр. 2</strong>. Приготовим за 20–30 минут.
+                        </div>
+
+                        <input type="text" id="cust-comment" placeholder="Комментарий (количество приборов, сдача, код домофона)" class="w-full bg-soot-850 border border-soot-700 focus:border-terracotta-600 rounded-sm px-3.5 py-2.5 text-sm text-kraft-100 placeholder-zinc-500 outline-none">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Подвал корзины -->
+            <div id="cart-bottom" class="hidden p-5 border-t border-soot-700 bg-soot-950 space-y-3">
+                <div class="space-y-1 text-xs text-zinc-400">
+                    <div class="flex justify-between">
+                        <span>Блюда:</span>
+                        <span id="subtotal-val" class="text-kraft-100 font-semibold">0 ₽</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span>Доставка:</span>
+                        <span id="delivery-cost-val" class="text-kraft-100 font-semibold">150 ₽</span>
+                    </div>
+                </div>
+                <div class="flex items-center justify-between pt-2 border-t border-soot-800">
+                    <span class="font-display uppercase text-sm font-bold text-kraft-200">Итого к оплате:</span>
+                    <span id="grand-total-val" class="font-display text-2xl font-bold text-white">0 ₽</span>
+                </div>
+
+                <div class="space-y-2 pt-1">
+                    <button onclick="sendWhatsAppOrder()" class="w-full py-3.5 px-4 bg-terracotta-600 hover:bg-terracotta-500 text-white font-display uppercase tracking-wider text-sm font-bold rounded-sm transition-colors">
+                        Отправить заказ в WhatsApp
+                    </button>
+                    <div class="grid grid-cols-2 gap-2">
+                        <button onclick="copyOrderForTelegram()" class="py-2.5 px-3 bg-soot-850 hover:bg-soot-800 border border-soot-700 text-kraft-100 font-display uppercase tracking-wider text-xs font-bold rounded-sm transition-colors">
+                            Скопировать для Telegram
+                        </button>
+                        <a href="tel:+79002522022" class="py-2.5 px-3 bg-soot-850 hover:bg-soot-800 border border-soot-700 text-kraft-100 font-display uppercase tracking-wider text-xs font-bold rounded-sm text-center transition-colors">
+                            Позвонить
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+        </aside>
+    </div>
+
+    <!-- ВСПЛЫВАЮЩЕЕ СООБЩЕНИЕ (ВМЕСТО ALERT) -->
+    <div id="notice-banner" class="fixed top-20 right-4 left-4 sm:left-auto sm:w-80 z-50 pointer-events-none opacity-0 translate-y-[-8px] transition-all duration-200">
+        <div class="bg-soot-950 border-l-4 border-terracotta-600 border-y border-r border-soot-700 text-kraft-100 px-4 py-3 shadow-2xl">
+            <div id="notice-title" class="font-display uppercase text-xs font-bold tracking-wider text-terracotta-500">Добавлено в заказ</div>
+            <div id="notice-msg" class="text-xs text-kraft-100 mt-0.5">Позиция в корзине</div>
+        </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- СКРИПТ ПРИЛОЖЕНИЯ                                         -->
+    <!-- ========================================================= -->
+    <script>
+        // 1. FALLBACK ДЛЯ ФОТОГРАФИЙ (КРАФТОВАЯ ЗАГЛУШКА ПРИ ОШИБКЕ ЗАГРУЗКИ)
+        function handleImgError(imgEl, title, subtitle) {
+            imgEl.onerror = null;
+            const svg = `
+                <svg xmlns="http://www.w3.org/2000/svg" width="800" height="540" viewBox="0 0 800 540">
+                    <rect width="800" height="540" fill="#1B1918"/>
+                    <rect x="24" y="24" width="752" height="492" fill="none" stroke="#D94E28" stroke-width="2" stroke-dasharray="10 6"/>
+                    <text x="400" y="220" fill="#D94E28" font-family="sans-serif" font-size="18" font-weight="bold" letter-spacing="4" text-anchor="middle">GRILLBAR123 • КРАСНОДАР</text>
+                    <text x="400" y="275" fill="#F4EFE6" font-family="sans-serif" font-size="34" font-weight="bold" text-anchor="middle">${title}</text>
+                    <text x="400" y="320" fill="#A1A1AA" font-family="sans-serif" font-size="20" text-anchor="middle">${subtitle}</text>
+                </svg>
+            `;
+            imgEl.src = 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+        }
+
+        // 2. ПОЛНЫЙ КАТАЛОГ БЛЮД GRILLBAR123 (22 ПОЗИЦИИ С ФОТО)
+        const DISHES = [
+            // Мангал и шашлык
+            {
+                id: 'neck',
+                name: 'Свиная шея на углях',
+                cat: 'mangal',
+                weight: '250 г + лаваш и соус',
+                price: 550,
+                hit: true,
+                img: 'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=800&q=80',
+                desc: 'Сочная мраморная свиная шея в фирменном маринаде. Подаётся с лавашом, луком и соусом.'
+            },
+            {
+                id: 'entrecote_pork',
+                name: 'Антрекот свинина',
+                cat: 'mangal',
+                weight: '250 г + лаваш и соус',
+                price: 500,
+                hit: false,
+                img: 'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=80',
+                desc: 'Свиная корейка на кости, обжаренная на берёзовых углях до золотистой корочки.'
+            },
+            {
+                id: 'entrecote_beef',
+                name: 'Антрекот говядина',
+                cat: 'mangal',
+                weight: '250 г + лаваш и соус',
+                price: 940,
+                hit: false,
+                img: 'https://images.unsplash.com/photo-1600891964092-4316c288032e?auto=format&fit=crop&w=800&q=80',
+                desc: 'Отборная говядина на кости с ароматными кавказскими специями и зеленью.'
+            },
+            {
+                id: 'lamb_rack',
+                name: 'Каре ягнёнка',
+                cat: 'mangal',
+                weight: '250 г + лаваш и соус',
+                price: 1250,
+                hit: false,
+                img: 'https://images.unsplash.com/photo-1603360946369-dc9bb6258143?auto=format&fit=crop&w=800&q=80',
+                desc: 'Нежные рёбрышки молодого ягнёнка на живом огне с пряными травами.'
+            },
+            {
+                id: 'wings',
+                name: 'Куриные крылышки',
+                cat: 'mangal',
+                weight: '300 г + лаваш и соус',
+                price: 380,
+                hit: false,
+                img: 'https://images.unsplash.com/photo-1527477396000-e27163b481c2?auto=format&fit=crop&w=800&q=80',
+                desc: 'Румяные крылья в пряном маринаде с хрустящей корочкой с мангала.'
+            },
+            {
+                id: 'ribs',
+                name: 'Свиные рёбрышки',
+                cat: 'mangal',
+                weight: '300 г + лаваш и соус',
+                price: 490,
+                hit: true,
+                img: 'https://images.unsplash.com/photo-1529193591184-b1d58069ecdd?auto=format&fit=crop&w=800&q=80',
+                desc: 'Мясные свиные рёбра, томлёные на углях с дымком, лавашом и соусом.'
+            },
+            {
+                id: 'lula_beef',
+                name: 'Люля-кебаб из говядины',
+                cat: 'mangal',
+                weight: '220 г + лаваш и соус',
+                price: 420,
+                hit: false,
+                img: 'https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?auto=format&fit=crop&w=800&q=80',
+                desc: 'Рубленая говядина с луком и кинзой, запечённая на широком шампуре.'
+            },
+            {
+                id: 'lula_chicken',
+                name: 'Люля-кебаб из курицы',
+                cat: 'mangal',
+                weight: '220 г + лаваш и соус',
+                price: 360,
+                hit: false,
+                img: 'https://images.unsplash.com/photo-1632778149955-e80f8ceca2e8?auto=format&fit=crop&w=800&q=80',
+                desc: 'Сочный куриный люля-кебаб со специями, маринованным луком и лавашом.'
+            },
+
+            // Шаурма на углях
+            {
+                id: 'shawarma_classic',
+                name: 'Шаурма классическая на углях',
+                cat: 'shawarma',
+                weight: '380 г',
+                price: 260,
+                hit: true,
+                img: 'https://images.unsplash.com/photo-1626700051175-6818013e1d4f?auto=format&fit=crop&w=800&q=80',
+                desc: 'Мясо с шампура, свежие огурцы и томаты, капуста и фирменный чесночный соус в хрустящем лаваше.'
+            },
+            {
+                id: 'shawarma_cheese',
+                name: 'Шаурма сырная',
+                cat: 'shawarma',
+                weight: '400 г',
+                price: 290,
+                hit: false,
+                img: 'https://images.unsplash.com/photo-1561651823-34feb02250e4?auto=format&fit=crop&w=800&q=80',
+                desc: 'В сырном лаваше с двойным сырным соусом, тёртым сыром и мясом с мангала.'
+            },
+            {
+                id: 'shawarma_spicy',
+                name: 'Шаурма острая',
+                cat: 'shawarma',
+                weight: '390 г',
+                price: 280,
+                hit: false,
+                img: 'https://images.unsplash.com/photo-1648437595587-e6a8b0cdf1f9?auto=format&fit=crop&w=800&q=80',
+                desc: 'Мясо на углях, овощи, перчик халапеньо и острый томатный соус с чесноком.'
+            },
+            {
+                id: 'shawarma_plate',
+                name: 'Шаурма на тарелке',
+                cat: 'shawarma',
+                weight: '450 г',
+                price: 370,
+                hit: false,
+                img: 'https://images.unsplash.com/photo-1529006557810-274b9b2fc783?auto=format&fit=crop&w=800&q=80',
+                desc: 'Большая порция мяса с мангала, картофель, свежие овощи, тёплый лаваш и два соуса отдельно.'
+            },
+
+            // Рыба и овощи гриль
+            {
+                id: 'salmon_steak',
+                name: 'Стейк из сёмги на гриле',
+                cat: 'fish_veg',
+                weight: '220 г',
+                price: 790,
+                hit: false,
+                img: 'https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?auto=format&fit=crop&w=800&q=80',
+                desc: 'Стейк атлантического лосося на решётке с лимоном и пряными травами.'
+            },
+            {
+                id: 'mackerel_grill',
+                name: 'Скумбрия на гриле',
+                cat: 'fish_veg',
+                weight: '300 г',
+                price: 450,
+                hit: false,
+                img: 'https://images.unsplash.com/photo-1580476262798-bddd9f4b7369?auto=format&fit=crop&w=800&q=80',
+                desc: 'Целая скумбрия с дымком, запечённая на углях с долькой лимона и зеленью.'
+            },
+            {
+                id: 'potato_lard',
+                name: 'Картофель с салом на мангале',
+                cat: 'fish_veg',
+                weight: '250 г',
+                price: 220,
+                hit: true,
+                img: 'https://images.unsplash.com/photo-1518977676601-b53f82aba655?auto=format&fit=crop&w=800&q=80',
+                desc: 'Молодой картофель, запечённый на шампуре с ароматным копчёным салом.'
+            },
+            {
+                id: 'mushrooms_grill',
+                name: 'Грибы гриль',
+                cat: 'fish_veg',
+                weight: '200 г',
+                price: 240,
+                hit: false,
+                img: 'https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=800&q=80',
+                desc: 'Свежие шампиньоны в чесночно-сливочном маринаде с укропом на углях.'
+            },
+            {
+                id: 'veg_grill',
+                name: 'Овощи гриль',
+                cat: 'fish_veg',
+                weight: '300 г',
+                price: 260,
+                hit: false,
+                img: 'https://images.unsplash.com/photo-1592417817098-8fd3d9eb14a5?auto=format&fit=crop&w=800&q=80',
+                desc: 'Баклажаны, кабачки, сладкий перец и томаты с живого огня.'
+            },
+
+            // Пицца (30 / 40 см)
+            {
+                id: 'pizza_pepperoni_30',
+                name: 'Пицца Пепперони (30 см)',
+                cat: 'pizza',
+                weight: '30 см • 560 г',
+                price: 490,
+                hit: false,
+                img: 'https://images.unsplash.com/photo-1628840042765-356cda07504e?auto=format&fit=crop&w=800&q=80',
+                desc: 'Пикантные колбаски пепперони, моцарелла и томатный соус с орегано.'
+            },
+            {
+                id: 'pizza_meat_40',
+                name: 'Пицца Мясная большая (40 см)',
+                cat: 'pizza',
+                weight: '40 см • 890 г',
+                price: 720,
+                hit: false,
+                img: 'https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=800&q=80',
+                desc: 'Сытная пицца на большую компанию: ветчина, пепперони, курица, бекон и моцарелла.'
+            },
+            {
+                id: 'pizza_4cheese_30',
+                name: 'Пицца 4 сыра (30 см)',
+                cat: 'pizza',
+                weight: '30 см • 540 г',
+                price: 530,
+                hit: false,
+                img: 'https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=800&q=80',
+                desc: 'Моцарелла, пармезан, дорблю и чеддер на сливочной основе.'
+            },
+
+            // Соусы и десерты
+            {
+                id: 'sauce_extra',
+                name: 'Фирменный соус (доп. порция)',
+                cat: 'sauces_desserts',
+                weight: '50 г (1 соус к заказу — 0 ₽)',
+                price: 50,
+                hit: false,
+                img: 'https://images.unsplash.com/photo-1472476443507-c7a5948772fc?auto=format&fit=crop&w=800&q=80',
+                desc: 'Чесночный, томатный или сырный на выбор. Напомним: один соус к заказу вы выбираете бесплатно в корзине.'
+            },
+            {
+                id: 'cheesecake',
+                name: 'Чизкейк классический',
+                cat: 'sauces_desserts',
+                weight: '130 г',
+                price: 190,
+                hit: false,
+                img: 'https://images.unsplash.com/photo-1533134242443-d4fd215305ad?auto=format&fit=crop&w=800&q=80',
+                desc: 'Сливочный десерт на рассыпчатой песочной основе.'
+            }
+        ];
+
+        // 3. СОСТОЯНИЕ ПРИЛОЖЕНИЯ
+        let appState = {
+            page: 'home',
+            category: 'all',
+            query: '',
+            cart: {},
+            freeSauce: 'Чесночный',
+            deliveryType: 'delivery' // 'delivery' | 'pickup'
+        };
+
+        try {
+            const saved = localStorage.getItem('gb123_cart_v2');
+            if (saved) appState.cart = JSON.parse(saved);
+        } catch (e) {}
+
+        function persistCart() {
+            try {
+                localStorage.setItem('gb123_cart_v2', JSON.stringify(appState.cart));
+            } catch (e) {}
+        }
+
+        // 4. ПЕРЕКЛЮЧЕНИЕ МЕЖДУ 3 СТРАНИЦАМИ (#home, #menu, #delivery)
+        function switchPage(pageName, setHash = true) {
+            const allowed = ['home', 'menu', 'delivery'];
+            if (!allowed.includes(pageName)) pageName = 'home';
+
+            appState.page = pageName;
+
+            document.querySelectorAll('.page-view').forEach(el => el.classList.remove('active'));
+            const activeView = document.getElementById(`view-${pageName}`);
+            if (activeView) activeView.classList.add('active');
+
+            // Desktop tabs
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                if (btn.dataset.tab === pageName) {
+                    btn.className = 'tab-btn px-5 py-2.5 font-display uppercase tracking-wider text-sm font-semibold border border-terracotta-600 bg-terracotta-600 text-white transition-colors';
+                } else {
+                    btn.className = 'tab-btn px-5 py-2.5 font-display uppercase tracking-wider text-sm font-semibold border border-transparent text-kraft-200 hover:border-soot-700 hover:text-white transition-colors';
+                }
+            });
+
+            // Mobile tabs
+            document.querySelectorAll('.tab-btn-mobile').forEach(btn => {
+                if (btn.dataset.tab === pageName) {
+                    btn.classList.remove('text-kraft-200');
+                    btn.classList.add('text-terracotta-500');
+                } else {
+                    btn.classList.remove('text-terracotta-500');
+                    btn.classList.add('text-kraft-200');
+                }
+            });
+
+            if (setHash) {
+                history.replaceState(null, '', `#${pageName}`);
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        window.addEventListener('hashchange', () => {
+            const h = window.location.hash.replace('#', '');
+            if (h) switchPage(h, false);
+        });
+
+        // 5. ГЕНЕРАЦИЯ КАРТОЧКИ БЛЮДА С ФОТО И FALLBACK
+        function buildCardHTML(dish) {
+            const qty = appState.cart[dish.id] || 0;
+            const safeTitle = dish.name.replace(/'/g, "\\'");
+            const safeWeight = dish.weight.replace(/'/g, "\\'");
+
+            return `
+                <article class="menu-card border border-soot-700 bg-soot-850 flex flex-col justify-between overflow-hidden">
+                    <div>
+                        <div class="relative h-48 bg-soot-900 overflow-hidden border-b border-soot-700">
+                            <img 
+                                src="${dish.img}" 
+                                alt="${dish.name}"
+                                loading="lazy"
+                                onerror="handleImgError(this, '${safeTitle}', '${safeWeight}')"
+                                class="w-full h-full object-cover object-center"
+                            >
+                            ${dish.hit ? '<span class="absolute top-3 left-3 bg-terracotta-600 text-white font-display uppercase tracking-wider text-[11px] font-bold px-2.5 py-1">Хит продаж</span>' : ''}
+                            <span class="absolute bottom-2.5 right-2.5 bg-soot-950/90 border border-soot-700 text-kraft-200 text-[11px] font-semibold px-2.5 py-0.5">
+                                ${dish.weight}
+                            </span>
+                        </div>
+
+                        <div class="p-4 sm:p-5">
+                            <h3 class="font-display text-lg sm:text-xl font-bold uppercase text-kraft-100 leading-snug">
+                                ${dish.name}
+                            </h3>
+                            <p class="text-xs text-zinc-400 mt-2 leading-relaxed">
+                                ${dish.desc}
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="px-4 sm:px-5 pb-4 sm:pb-5 pt-3 border-t border-soot-700/70 flex items-center justify-between gap-3">
+                        <div class="font-display text-2xl font-bold text-white">${dish.price} ₽</div>
+                        
+                        ${qty === 0 ? `
+                            <button onclick="addItem('${dish.id}')" class="px-4 py-2.5 bg-kraft-100 hover:bg-terracotta-600 text-soot-900 hover:text-white font-display uppercase tracking-wider text-xs font-bold rounded-sm transition-colors">
+                                + В заказ
+                            </button>
+                        ` : `
+                            <div class="flex items-center border border-soot-700 bg-soot-950">
+                                <button onclick="updateQty('${dish.id}', -1)" class="w-8 h-8 hover:bg-soot-800 text-kraft-100 font-bold flex items-center justify-center">−</button>
+                                <span class="w-7 text-center text-sm font-bold text-white">${qty}</span>
+                                <button onclick="updateQty('${dish.id}', 1)" class="w-8 h-8 bg-terracotta-600 hover:bg-terracotta-500 text-white font-bold flex items-center justify-center">+</button>
+                            </div>
+                        `}
+                    </div>
+                </article>
+            `;
+        }
+
+        function renderHomeHits() {
+            const box = document.getElementById('home-hits-container');
+            if (!box) return;
+            const hits = DISHES.filter(d => d.hit);
+            box.innerHTML = hits.map(buildCardHTML).join('');
+        }
+
+        function renderMenuCards() {
+            const grid = document.getElementById('menu-cards-grid');
+            const empty = document.getElementById('menu-no-results');
+            if (!grid) return;
+
+            const q = appState.query.trim().toLowerCase();
+            const list = DISHES.filter(d => {
+                const okCat = appState.category === 'all' || d.cat === appState.category;
+                const okQ = !q || d.name.toLowerCase().includes(q) || d.desc.toLowerCase().includes(q);
+                return okCat && okQ;
+            });
+
+            if (list.length === 0) {
+                grid.innerHTML = '';
+                empty.classList.remove('hidden');
+            } else {
+                empty.classList.add('hidden');
+                grid.innerHTML = list.map(buildCardHTML).join('');
+            }
+        }
+
+        function selectCategory(cat) {
+            appState.category = cat;
+            document.querySelectorAll('.cat-tab').forEach(btn => {
+                if (btn.dataset.cat === cat) {
+                    btn.className = 'cat-tab shrink-0 px-4 py-2.5 font-display uppercase tracking-wider text-xs sm:text-sm font-bold border border-terracotta-600 bg-terracotta-600 text-white rounded-sm transition-colors';
+                } else {
+                    btn.className = 'cat-tab shrink-0 px-4 py-2.5 font-display uppercase tracking-wider text-xs sm:text-sm font-bold border border-soot-700 bg-soot-850 text-kraft-200 hover:border-kraft-300 rounded-sm transition-colors';
+                }
+            });
+            renderMenuCards();
+        }
+
+        function onSearchInput() {
+            const el = document.getElementById('search-input');
+            appState.query = el ? el.value : '';
+            renderMenuCards();
+        }
+
+        function resetFilters() {
+            const el = document.getElementById('search-input');
+            if (el) el.value = '';
+            appState.query = '';
+            selectCategory('all');
+        }
+
+        // 6. КОРЗИНА И ОФОРМЛЕНИЕ ЗАКАЗА
+        function addItem(id) {
+            appState.cart[id] = (appState.cart[id] || 0) + 1;
+            persistCart();
+            refreshAll();
+            const dish = DISHES.find(d => d.id === id);
+            if (dish) {
+                showNotice('Добавлено в заказ', `${dish.name} — ${dish.price} ₽`);
+            }
+        }
+
+        function updateQty(id, delta) {
+            if (!appState.cart[id]) return;
+            appState.cart[id] += delta;
+            if (appState.cart[id] <= 0) delete appState.cart[id];
+            persistCart();
+            refreshAll();
+        }
+
+        function openCart(show) {
+            const drawer = document.getElementById('drawer-overlay');
+            if (!drawer) return;
+            if (show) {
+                drawer.classList.remove('hidden');
+                document.body.style.overflow = 'hidden';
+            } else {
+                drawer.classList.add('hidden');
+                document.body.style.overflow = '';
+            }
+        }
+
+        function chooseSauce(sauce) {
+            appState.freeSauce = sauce;
+            document.querySelectorAll('.sauce-choice').forEach(btn => {
+                if (btn.dataset.sauce === sauce) {
+                    btn.className = 'sauce-choice py-2 px-2 text-xs font-bold bg-soot-900 text-kraft-100 rounded-sm';
+                } else {
+                    btn.className = 'sauce-choice py-2 px-2 text-xs font-bold border border-soot-900/30 text-soot-900 rounded-sm';
+                }
+            });
+        }
+
+        function chooseDeliveryType(type) {
+            appState.deliveryType = type;
+            const bDel = document.getElementById('opt-delivery');
+            const bPick = document.getElementById('opt-pickup');
+            const boxAddr = document.getElementById('box-address');
+            const boxPick = document.getElementById('box-pickup');
+
+            if (type === 'delivery') {
+                bDel.className = 'py-2.5 px-3 font-display uppercase tracking-wider text-xs font-bold bg-terracotta-600 text-white rounded-sm';
+                bPick.className = 'py-2.5 px-3 font-display uppercase tracking-wider text-xs font-bold bg-soot-850 border border-soot-700 text-kraft-200 rounded-sm';
+                boxAddr.classList.remove('hidden');
+                boxPick.classList.add('hidden');
+            } else {
+                bPick.className = 'py-2.5 px-3 font-display uppercase tracking-wider text-xs font-bold bg-terracotta-600 text-white rounded-sm';
+                bDel.className = 'py-2.5 px-3 font-display uppercase tracking-wider text-xs font-bold bg-soot-850 border border-soot-700 text-kraft-200 rounded-sm';
+                boxAddr.classList.add('hidden');
+                boxPick.classList.remove('hidden');
+            }
+            renderCart();
+        }
+
+        function renderCart() {
+            const listEl = document.getElementById('cart-list');
+            const fieldsEl = document.getElementById('cart-form-fields');
+            const bottomEl = document.getElementById('cart-bottom');
+            const topSumEl = document.getElementById('top-cart-sum');
+            const topCountEl = document.getElementById('top-cart-count');
+            const mobSumEl = document.getElementById('mob-cart-sum');
+
+            const entries = Object.entries(appState.cart);
+            let dishesSum = 0;
+            let totalItems = 0;
+
+            entries.forEach(([id, qty]) => {
+                const d = DISHES.find(item => item.id === id);
+                if (d) {
+                    dishesSum += d.price * qty;
+                    totalItems += qty;
+                }
+            });
+
+            // Расчёт доставки (бесплатно от 700 ₽ или при самовывозе)
+            const freeLimit = 700;
+            let shippingCost = 0;
+            if (appState.deliveryType === 'delivery' && dishesSum > 0 && dishesSum < freeLimit) {
+                shippingCost = 150;
+            }
+            const grandTotal = dishesSum + shippingCost;
+
+            topSumEl.textContent = `${dishesSum} ₽`;
+            mobSumEl.textContent = `${dishesSum} ₽`;
+
+            if (totalItems > 0) {
+                topCountEl.textContent = totalItems;
+                topCountEl.classList.remove('hidden');
+            } else {
+                topCountEl.classList.add('hidden');
+            }
+
+            // Прогресс-бар до 700 ₽
+            const shipLabel = document.getElementById('free-ship-label');
+            const shipBar = document.getElementById('free-ship-bar');
+            const pct = Math.min(100, Math.round((dishesSum / freeLimit) * 100));
+            shipBar.style.width = `${pct}%`;
+
+            if (dishesSum >= freeLimit) {
+                shipLabel.innerHTML = '<span class="text-kraft-100 font-bold">Доставка по Краснодару — БЕСПЛАТНО</span>';
+            } else {
+                shipLabel.textContent = `До бесплатной доставки осталось ${freeLimit - dishesSum} ₽`;
+            }
+
+            if (entries.length === 0) {
+                listEl.innerHTML = `
+                    <div class="border border-soot-700 bg-soot-850 p-8 text-center">
+                        <div class="font-display text-lg uppercase font-bold text-kraft-100">Корзина пуста</div>
+                        <p class="text-xs text-zinc-400 mt-1">Выберите шашлык, шаурму или пиццу из нашего меню</p>
+                        <button onclick="openCart(false); switchPage('menu');" class="mt-4 px-5 py-2.5 bg-terracotta-600 text-white font-display uppercase tracking-wider text-xs font-bold rounded-sm">
+                            Перейти в меню
+                        </button>
+                    </div>
+                `;
+                fieldsEl.classList.add('hidden');
+                bottomEl.classList.add('hidden');
+            } else {
+                listEl.innerHTML = entries.map(([id, qty]) => {
+                    const d = DISHES.find(item => item.id === id);
+                    if (!d) return '';
+                    return `
+                        <div class="border border-soot-700 bg-soot-850 p-3.5 flex items-center justify-between gap-3">
+                            <div class="min-w-0">
+                                <div class="text-sm font-bold text-kraft-100 truncate">${d.name}</div>
+                                <div class="text-xs text-zinc-400 mt-0.5">${d.price} ₽ × ${qty} = <strong class="text-kraft-100">${d.price * qty} ₽</strong></div>
+                            </div>
+                            <div class="flex items-center border border-soot-700 bg-soot-950 shrink-0">
+                                <button onclick="updateQty('${d.id}', -1)" class="w-7 h-7 hover:bg-soot-800 text-kraft-100 font-bold flex items-center justify-center">−</button>
+                                <span class="w-6 text-center text-xs font-bold text-white">${qty}</span>
+                                <button onclick="updateQty('${d.id}', 1)" class="w-7 h-7 bg-terracotta-600 text-white font-bold flex items-center justify-center">+</button>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+
+                fieldsEl.classList.remove('hidden');
+                bottomEl.classList.remove('hidden');
+
+                document.getElementById('subtotal-val').textContent = `${dishesSum} ₽`;
+                document.getElementById('delivery-cost-val').textContent = appState.deliveryType === 'pickup'
+                    ? '0 ₽ (Самовывоз)'
+                    : (shippingCost === 0 ? '0 ₽ (Бесплатно)' : '150 ₽');
+                document.getElementById('grand-total-val').textContent = `${grandTotal} ₽`;
+            }
+        }
+
+        function composeOrderText() {
+            const entries = Object.entries(appState.cart);
+            if (entries.length === 0) return '';
+
+            let dishesSum = 0;
+            const lines = ['ЗАКАЗ С САЙТА GRILLBAR123 (Краснодар)', '--------------------------------'];
+
+            entries.forEach(([id, qty], idx) => {
+                const d = DISHES.find(item => item.id === id);
+                if (d) {
+                    const rowSum = d.price * qty;
+                    dishesSum += rowSum;
+                    lines.push(`${idx + 1}. ${d.name} — ${qty} шт. (${rowSum} ₽)`);
+                }
+            });
+
+            const shippingCost = (appState.deliveryType === 'delivery' && dishesSum < 700) ? 150 : 0;
+            const grandTotal = dishesSum + shippingCost;
+
+            lines.push('--------------------------------');
+            lines.push(`Подарок к заказу: Лаваш + соус (${appState.freeSauce}) — 0 ₽`);
+            lines.push(`Способ получения: ${appState.deliveryType === 'delivery' ? 'Доставка курьером' : 'Самовывоз (ул. Героев-Разведчиков, 48, стр. 2)'}`);
+
+            const phone = document.getElementById('cust-phone').value.trim();
+            if (phone) lines.push(`Телефон: ${phone}`);
+
+            if (appState.deliveryType === 'delivery') {
+                const addr = document.getElementById('cust-address').value.trim();
+                lines.push(`Адрес: ${addr || 'уточнить по телефону'}`);
+            }
+
+            const comment = document.getElementById('cust-comment').value.trim();
+            if (comment) lines.push(`Комментарий: ${comment}`);
+
+            lines.push(`Доставка: ${shippingCost === 0 ? 'Бесплатно' : shippingCost + ' ₽'}`);
+            lines.push(`ИТОГО К ОПЛАТЕ: ${grandTotal} ₽`);
+
+            return lines.join('\n');
+        }
+
+        function sendWhatsAppOrder() {
+            const text = composeOrderText();
+            if (!text) return;
+            window.open(`https://wa.me/79002522022?text=${encodeURIComponent(text)}`, '_blank');
+        }
+
+        function copyOrderForTelegram() {
+            const text = composeOrderText();
+            if (!text) return;
+
+            const tempArea = document.createElement('textarea');
+            tempArea.value = text;
+            tempArea.style.position = 'fixed';
+            tempArea.style.opacity = '0';
+            document.body.appendChild(tempArea);
+            tempArea.select();
+            try {
+                document.execCommand('copy');
+                showNotice('Текст заказа скопирован', 'Вставьте его в чат Telegram или SMS для +7 (900) 252-20-22');
+            } catch (e) {
+                showNotice('Готово к отправке', 'Позвоните по номеру +7 (900) 252-20-22');
+            }
+            document.body.removeChild(tempArea);
+        }
+
+        function submitBanquetForm(e) {
+            e.preventDefault();
+            const name = document.getElementById('banquet-name').value.trim();
+            const phone = document.getElementById('banquet-phone').value.trim();
+            const note = document.getElementById('banquet-note').value.trim();
+
+            const msg = `Здравствуйте! Предзаказ на компанию в Grillbar123.\nИмя: ${name}\nТелефон: ${phone}\nДетали: ${note || 'нужна консультация по весу шашлыка'}`;
+            showNotice('Переходим в WhatsApp', 'Заявка сформирована для администратора');
+            setTimeout(() => {
+                window.open(`https://wa.me/79002522022?text=${encodeURIComponent(msg)}`, '_blank');
+            }, 500);
+        }
+
+        // 7. УВЕДОМЛЕНИЯ И ИНИЦИАЛИЗАЦИЯ
+        let noticeTimer = null;
+        function showNotice(title, msg) {
+            const banner = document.getElementById('notice-banner');
+            document.getElementById('notice-title').textContent = title;
+            document.getElementById('notice-msg').textContent = msg;
+
+            banner.classList.remove('opacity-0', 'translate-y-[-8px]');
+            banner.classList.add('opacity-100', 'translate-y-0');
+
+            clearTimeout(noticeTimer);
+            noticeTimer = setTimeout(() => {
+                banner.classList.remove('opacity-100', 'translate-y-0');
+                banner.classList.add('opacity-0', 'translate-y-[-8px]');
+            }, 2600);
+        }
+
+        function refreshAll() {
+            renderHomeHits();
+            renderMenuCards();
+            renderCart();
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            const h = window.location.hash.replace('#', '');
+            if (h) switchPage(h, false);
+            refreshAll();
+        });
+    </script>
+</body>
+</html>
